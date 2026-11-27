@@ -218,7 +218,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         title.translatesAutoresizingMaskIntoConstraints = false
 
         let subtitle = NSTextField(
-            labelWithString: demoMode ? "Demo · fictional quota data" : "Local Codex usage and quota"
+            labelWithString: demoMode ? "Demo: fictional quota data" : "Local Codex usage and quota"
         )
         subtitle.font = NSFont.systemFont(ofSize: 13)
         subtitle.textColor = .secondaryLabelColor
