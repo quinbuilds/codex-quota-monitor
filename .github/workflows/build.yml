@@ -1,0 +1,30 @@
+name: macOS build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app from source
+        run: bash build.sh
+      - name: Verify app bundle and fixture
+        run: |
+          /usr/bin/plutil -lint CodexTokenMonitor.app/Contents/Info.plist
+          test -x CodexTokenMonitor.app/Contents/MacOS/CodexTokenMonitor
+          test -f CodexTokenMonitor.app/Contents/Resources/codex_quota_status.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          fixture = json.loads(Path("CodexTokenMonitor.app/Contents/Resources/demo-quota.json").read_text())
+          assert fixture["primary"]["remainingPercent"] == 18
+          assert fixture["secondary"]["remainingPercent"] == 56
+          assert "account" not in fixture
+          PY

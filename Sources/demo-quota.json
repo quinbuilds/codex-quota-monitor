@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "fetchedAt": "2026-01-15 10:00 UTC",
+  "limitId": "demo",
+  "primary": {
+    "label": "Current block",
+    "usedPercent": 82,
+    "remainingPercent": 18,
+    "windowDurationMins": 300,
+    "resetsAtLocal": "2026-01-15 12:00 UTC"
+  },
+  "secondary": {
+    "label": "Weekly allotment",
+    "usedPercent": 44,
+    "remainingPercent": 56,
+    "windowDurationMins": 10080,
+    "resetsAtLocal": "2026-01-19 00:00 UTC"
+  }
+}
